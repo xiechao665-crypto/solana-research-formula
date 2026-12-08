@@ -36,6 +36,11 @@ FORMULA = """Daily Solana research loop, 07:00 UTC cron (Python, SQLite state):
 
 
 def main() -> None:
+    # Check the formula against the competition gate before writing it:
+    # 1 to 600 characters of text. The formula's own rule applies to the
+    # program too: fail loud, never hand in an out-of-gate entry.
+    if not 1 <= len(FORMULA) <= 600:
+        raise SystemExit(f"formula breaks the gate: {len(FORMULA)} chars")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
